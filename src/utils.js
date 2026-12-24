@@ -456,7 +456,7 @@ export function roundDec(val, dec = 0) {
 	// Only a near tie needs this correction for the midpoint.
 	let midpoint = dec > 22 && abs(n - half) <= n * eps * 2 ? +`${half}e-${dec}` : half / p;
 
-	if (abs(val) >= midpoint)
+	if (abs(val) > midpoint)
 		rounded++;
 
 	return sign(val) * (dec > 22 ? +`${rounded}e-${dec}` : rounded / p);
